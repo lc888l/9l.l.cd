@@ -1,37 +1,158 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <title>lc888l 的小站</title>
-  <style>
-    body {
-      font-family: sans-serif;
-      background: linear-gradient(135deg, #667eea, #764ba2);
-      color: white;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      margin: 0;
-    }
-    .card {
-      background: rgba(255,255,255,0.1);
-      backdrop-filter: blur(10px);
-      padding: 40px;
-      border-radius: 20px;
-      text-align: center;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
-    }
-    h1 { font-size: 2.5em; margin: 0 0 10px; }
-    p { opacity: 0.9; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>林辰牛逼</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: #0a0612;
+  }
+
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* 动态光晕背景 */
+  .bg-glow { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.5; animation: float 8s ease-in-out infinite; }
+  .blob-1 { width: 500px; height: 500px; background: radial-gradient(circle, #ff6b00, transparent 70%); top: -10%; left: -5%; }
+  .blob-2 { width: 450px; height: 450px; background: radial-gradient(circle, #8b00ff, transparent 70%); bottom: -10%; right: -5%; animation-delay: -3s; }
+  .blob-3 { width: 400px; height: 400px; background: radial-gradient(circle, #ffd700, transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.25; animation-delay: -5s; animation-name: float-center; }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(40px, -30px) scale(1.1); }
+    66% { transform: translate(-30px, 40px) scale(0.95); }
+  }
+  @keyframes float-center {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.15); }
+  }
+
+  #particles { position: absolute; inset: 0; z-index: 1; }
+
+  /* SVG 标题 */
+  .title-wrap { position: relative; z-index: 2; text-align: center; width: 90%; max-width: 1100px; }
+  .title-svg { width: 100%; height: auto; filter: drop-shadow(0 0 25px rgba(255,140,0,0.6)) drop-shadow(0 0 50px rgba(139,0,255,0.35)); }
+  .title-svg text { font-weight: 900; }
+  .ch { animation: bounce 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .ch1 { animation-delay: 0s; }
+  .ch2 { animation-delay: 0.15s; }
+  .ch3 { animation-delay: 0.3s; }
+  .ch4 { animation-delay: 0.45s; }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+  }
+
+  .subtitle {
+    margin-top: 24px;
+    font-size: clamp(16px, 2.5vw, 28px);
+    font-weight: 300;
+    letter-spacing: 0.4em;
+    color: rgba(255, 255, 255, 0.5);
+    text-indent: 0.4em;
+  }
+
+  .footer {
+    position: absolute; bottom: 24px; left: 0; right: 0;
+    text-align: center; z-index: 2;
+    font-size: 13px; color: rgba(255, 255, 255, 0.25); letter-spacing: 0.2em;
+  }
+</style>
 </head>
 <body>
-  <div class="card">
-    <h1>9l.cd</h1>
-    <p>lc888l 的个人小站</p>
-    <p>这里以后可以放各种工具</p>
+  <div class="bg-glow">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
   </div>
+
+  <canvas id="particles"></canvas>
+
+  <div class="title-wrap">
+    <svg class="title-svg" viewBox="0 0 1000 240" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ffd700">
+            <animate attributeName="stop-color" values="#ffd700;#ff8c00;#ff4500;#ff1493;#8b00ff;#ffd700" dur="4s" repeatCount="indefinite"/>
+          </stop>
+          <stop offset="25%" stop-color="#ff8c00">
+            <animate attributeName="stop-color" values="#ff8c00;#ff4500;#ff1493;#8b00ff;#ffd700;#ff8c00" dur="4s" repeatCount="indefinite"/>
+          </stop>
+          <stop offset="50%" stop-color="#ff4500">
+            <animate attributeName="stop-color" values="#ff4500;#ff1493;#8b00ff;#ffd700;#ff8c00;#ff4500" dur="4s" repeatCount="indefinite"/>
+          </stop>
+          <stop offset="75%" stop-color="#ff1493">
+            <animate attributeName="stop-color" values="#ff1493;#8b00ff;#ffd700;#ff8c00;#ff4500;#ff1493" dur="4s" repeatCount="indefinite"/>
+          </stop>
+          <stop offset="100%" stop-color="#8b00ff">
+            <animate attributeName="stop-color" values="#8b00ff;#ffd700;#ff8c00;#ff4500;#ff1493;#8b00ff" dur="4s" repeatCount="indefinite"/>
+          </stop>
+        </linearGradient>
+      </defs>
+      <text class="ch ch1" x="125" y="165" text-anchor="middle" font-size="200" fill="url(#grad)">林</text>
+      <text class="ch ch2" x="375" y="165" text-anchor="middle" font-size="200" fill="url(#grad)">辰</text>
+      <text class="ch ch3" x="625" y="165" text-anchor="middle" font-size="200" fill="url(#grad)">牛</text>
+      <text class="ch ch4" x="875" y="165" text-anchor="middle" font-size="200" fill="url(#grad)">逼</text>
+    </svg>
+    <div class="subtitle">THIS IS LEGEND</div>
+  </div>
+
+  <div class="footer">POWERED BY LIN CHEN</div>
+
+  <script>
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let w, h, particles;
+    function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+    resize();
+    window.addEventListener('resize', () => { resize(); initParticles(); });
+
+    const colors = ['#ffd700', '#ff8c00', '#ff1493', '#8b00ff'];
+    function initParticles() {
+      const count = Math.floor((w * h) / 18000);
+      particles = [];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * w, y: Math.random() * h,
+          r: Math.random() * 2 + 0.5,
+          vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: Math.random() * 0.6 + 0.2
+        });
+      }
+    }
+    initParticles();
+
+    function animate() {
+      ctx.clearRect(0, 0, w, h);
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
+        if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.alpha;
+        ctx.shadowBlur = 8; ctx.shadowColor = p.color;
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
 </body>
 </html>
-
